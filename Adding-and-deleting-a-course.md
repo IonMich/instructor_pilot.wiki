@@ -4,7 +4,7 @@ On the home page of the app, `127.0.0.1:8000`, click on the `+` button:
 
 <img width="547" alt="add_course_button" src="https://github.com/IonMich/instructor_pilot/assets/19315384/afdb0d46-9493-4a4d-a55c-679c861db2d5">
 
-A new window will appear will fields for the course code and the course term.
+A new window will appear with fields for the course code and the course term.
 
 <img width="512" alt="add_course_modal" src="https://github.com/IonMich/instructor_pilot/assets/19315384/eff251d8-e9fb-4035-9104-ac51117d3c2e">
 
