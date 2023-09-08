@@ -4,7 +4,7 @@ Welcome to the instructor_pilot wiki!
 - [Installation instructions](https://github.com/IonMich/instructor_pilot/wiki/Installation-Instructions)
 - [Updating the source code](https://github.com/IonMich/instructor_pilot/wiki/Update-instructions)
 - [How to add or delete a course](https://github.com/IonMich/instructor_pilot/wiki/Adding-and-deleting-a-course)
-- Grading workflow
+- [Grading workflow](https://github.com/IonMich/instructor_pilot/wiki/Grading-Workflow)
 - How is the student ID recognized
 - App status and current limitations
 - Other FAQ
