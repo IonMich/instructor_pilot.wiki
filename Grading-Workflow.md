@@ -28,6 +28,20 @@ After you have scanned the students' work, [launch the app](https://github.com/I
 
 # Identify the students
 
+After the PDFs have been processed you will be redirected to the assignment overview page that will look similar to this:
+
+<img width="1373" alt="assignment overview start" src="https://github.com/IonMich/instructor_pilot/assets/19315384/2c2dfca2-4e60-4852-9459-f9ad2e9f9883">
+
+Next to the `Identify` button there is a counter of the number of submissions that are not associated to a student. No submissions are associated to students initially. Clicking the `Identify` button triggers a script that searches for IDs on page 1 of each submission. To change the target page(s), first click on the edit icon above the `Identify` button, select the pages to search and finally press the `Identify` button. Here is an example of how the page selection should look like if you want the app to search for university IDs on page 3:
+
+<img width="477" alt="identify before" src="https://github.com/IonMich/instructor_pilot/assets/19315384/74592e0b-fecd-4fd8-bc23-177b3639bbe7">
+
+After the image recognition script completes in about a minute, most submissions will be associated with a student:
+
+<img width="338" alt="identify after" src="https://github.com/IonMich/instructor_pilot/assets/19315384/f26ab9ea-5920-4eed-a553-aab7dd39de9e">
+
+It is common for some students to forget to fill in their ID, but the vast majority (>95%) of students who write their IDs will be identified automatically. You can identify the remaining submissions manually while grading (see the next section).
+
 # Grade the submissions
 
 # Sync from Canvas
