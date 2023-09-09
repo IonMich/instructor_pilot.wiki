@@ -44,7 +44,39 @@ It is common for some students to forget to fill in their ID, but the vast major
 
 # Grade the submissions
 
+Now it's time to start grading. Note that all the actions in the app are happening "offline", i.e. grades and comments will _not_ be automatically reflected on Canvas (we will address uploading grades and comments to Canvas in the last section of this article). In the assignment overview page, each submission appears as a card. Click on any of these cards to view the student's work and access the grading interface:
+
+<img width="1465" alt="submission detail page" src="https://github.com/IonMich/instructor_pilot/assets/19315384/d2abaef9-04e1-461f-955e-af3cb38bcc04">
+
+A few quality of life improvements have been implemented in this page:
+
+- When you focus on the grade input field of a question you can force the PDF to scroll down to this question. To set this up, click on the gear icon at the bottom of the submission page, and set the scroll heights for all questions. For example, if question 1 appears near the beginning of page 3 and question 2 appears near the beginning of page 4, set the scroll heights to `2` and `3` respectively (they can be decimals, too):
+
+  <img width="758" alt="set scroll heights" src="https://github.com/IonMich/instructor_pilot/assets/19315384/b14d5104-a0eb-468e-b929-9f478a3e84df">
+
+- All navigation can be done via the keyboard. To go from one question to the next, you can press <kbd>Tab</kbd>, and to go to the previous question you can press <kbd>Shift</kbd>+<kbd>Tab</kbd>. To go to previous/next submissions you can use the arrow keys <kbd>&#8592;</kbd>/<kbd>&#8594;</kbd>, respectively. To update the grades you can simply press <kbd>Enter</kbd>. For example, if you have two questions, each worth 5 points, you can quickly give full points to the student and move to the next submission by pressing consecutively <kbd>5</kbd>, <kbd>Tab</kbd>,<kbd>5</kbd>, <kbd>Enter</kbd>, <kbd>&#8594;</kbd>.
+
+- Sometimes you might want to re-use a comment you have provided to one student. Instead of retyping it, or copying and pasting it, the grading interface allows you to `Star` a comment and re-use it later:
+
+  <img width="381" alt="Staring a comment" src="https://github.com/IonMich/instructor_pilot/assets/19315384/c01e07c4-5116-4480-a44b-0b2b999c215e">
+
+  ***
+
+  <img width="381" alt="reuse comment" src="https://github.com/IonMich/instructor_pilot/assets/19315384/f608b55c-c77b-440b-8310-3ff440c064b9">
+
 # Sync from Canvas
 
+After you finish grading all submissions, navigate back to the assignment overview page. Now, the grading progress counter should be `100%`, and the counter of unidentified submissions should be zero (appears as &check;):
+
+<img width="345" alt="complete grading and identification" src="https://github.com/IonMich/instructor_pilot/assets/19315384/f0d95c33-3161-41ca-a74c-a619d9810d3e">
+
+Next, click on the `Sync Labeled Submissions from Canvas` button, which retrieves information about each each submission in the assignment from Canvas. More specifically, the purpose of this button is to add a `canvas_id` property to each submission, which allows you to examine the correspondence between submissions in the app and submissions on Canvas. A Canvas icon will appear when you hover over the card of a synced submission in the assignment overview page. 
+
+For a submission to be uploaded to Canvas it needs to be (1) graded, (2) identified with a Canvas student, (3) synced with a Canvas submission. After completing all previous steps, the indicators for all these three aspects should have turned green:
+
+<img width="345" alt="all green indicators" src="https://github.com/IonMich/instructor_pilot/assets/19315384/4e236005-2d51-4085-bd72-9b36856ecf50">
+
 # Upload grades and comments to Canvas
+
+You are now ready to upload grades and comments to Canvas. Click on the `Upload to Canvas` button. In the verification window that will appear, choose which submissions you want to upload and press `Post`. This will take a while (2-3 minutes), so make sure you have a stable internet connection. You can monitor the progress via the command line. After everything is uploaded to Canvas you can close the app.
 
