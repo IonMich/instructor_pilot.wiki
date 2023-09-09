@@ -72,7 +72,7 @@ After you finish grading all submissions, navigate back to the assignment overvi
 
 Next, click on the `Sync Labeled Submissions from Canvas` button, which retrieves information about each each submission in the assignment from Canvas. More specifically, the purpose of this button is to add a `canvas_id` property to each submission, which allows you to examine the correspondence between submissions in the app and submissions on Canvas. A Canvas icon will appear when you hover over the card of a synced submission in the assignment overview page. 
 
-For a submission to be uploaded to Canvas it needs to be (1) graded, (2) identified with a Canvas student, (3) synced with a Canvas submission. After completing all previous steps, the indicators for all these three aspects should have turned green:
+A submission cannot be uploaded to Canvas unless it is (1) graded, (2) identified with a student, (3) synced with a Canvas submission. After completing all previous steps, the indicators for all these three aspects should have turned green:
 
 <img width="345" alt="all green indicators" src="https://github.com/IonMich/instructor_pilot/assets/19315384/4e236005-2d51-4085-bd72-9b36856ecf50">
 
