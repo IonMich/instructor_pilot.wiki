@@ -16,6 +16,7 @@ To update the app, navigate to your `instructor_pilot` directory do the followin
 - Update the database structure and existing data:
 
    ```shell
+   conda activate <name-of-your-conda-env>
    python manage.py makemigrations
    python manage.py migrate
    ```
