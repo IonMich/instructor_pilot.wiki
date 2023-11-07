@@ -13,7 +13,8 @@
    conda env create --file environment.yml --name django-ta
    ```
 
-   This will take approximately 20 minutes on Windows and 5 minutes on Unix-based systems. You can replace `django-ta` with the environment name of your choice above and in what follows.
+   This will take approximately 20 minutes on Windows and 5 minutes on Unix-based systems. You can replace `django-ta` with the environment name of your choice above and in what follows. After this command successfully completes, you can free up disk space by running `conda clean -a` (this will remove all installation caches).
+
 - Activate the environment:
 
    ```shell
