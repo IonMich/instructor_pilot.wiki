@@ -34,7 +34,7 @@ After the PDFs have been processed you will be redirected to the assignment over
 
 Next to the `Identify` button there is a counter of the number of submissions that are not associated to a student. No submissions are associated to students initially. Clicking the `Identify` button triggers a script that searches for IDs on page 1 of each submission. To change the target page(s), first click on the edit icon above the `Identify` button, select the pages to search and finally press the `Identify` button. Here is an example of how the page selection should look like if you want the app to search for university IDs on page 3:
 
-<img width="477" alt="identify before" src="https://github.com/IonMich/instructor_pilot/assets/19315384/74592e0b-fecd-4fd8-bc23-177b3639bbe7">
+<img width="477" alt="identify before" src="https://github.com/IonMich/instructor_pilot/assets/19315384/6828188d-0d69-46d5-8264-6ecdf5832383">
 
 After the image recognition script completes in about a minute, most submissions will be associated with a student:
 
