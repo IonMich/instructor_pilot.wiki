@@ -9,6 +9,7 @@ To update the app, navigate to your `instructor_pilot` directory do the followin
 - Update the app dependencies in the conda environment:
 
    ```shell
+   conda update -n base -c defaults conda
    conda env update --file environment.yml --name <name-of-your-conda-env> --prune
    ```
 
