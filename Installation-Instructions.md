@@ -54,6 +54,6 @@
 > [!NOTE]
 > This app now has an **experimental** React front-end, which will eventually replace the existing front-end. More details [here](https://github.com/IonMich/instructor_pilot/discussions/82). All new *Python* dependencies are already included in the `environment.yml` file installed above. However, the new front-end introduces additional *Javascript* dependencies via `npm`. If you would like to test the new User Interface, follow the additional instructions here:
 >
-> [NPM installation instructions]()
+> [NPM installation instructions](https://github.com/IonMich/instructor_pilot/wiki/%5BOptional%5D-NPM-dependencies)
 >
 > If you are only interested in the stable User Interface (most users), ignore these additional installation instructions, but keep an eye on the relevant discussion and Wiki pages, as the old front-end will eventually be deprecated.
