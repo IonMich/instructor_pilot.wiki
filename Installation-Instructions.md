@@ -14,7 +14,7 @@
    conda env create --file environment.yml --name django-ta
    ```
 
-   This will take approximately 20 minutes on Windows and 5 minutes on Unix-based systems. You can replace `django-ta` with the environment name of your choice above and in what follows. After this command successfully completes, you can free up disk space by running `conda clean -a` (this will remove all installation caches).
+   This will take approximately 10 minutes on Windows and 5 minutes on Unix-based systems. You can replace `django-ta` with the environment name of your choice above and in what follows. After this command successfully completes, you can free up disk space by running `conda clean -a` (this will remove all installation caches).
 
 - Activate the environment:
 
@@ -50,3 +50,10 @@
 - Open your browser and go to `http://127.0.0.1:8000/admin/auth/user/1/change/`. Log in with the username and password you created in the previous step. Then add your information in the `First name` and `Last name` fields and save it - your last name will be used if you are UF member to get your section class meeting times from the UF API. Feel free to add your institutional email address in the `Email address` field as well.
 
 - All set! You can now go to `http://127.0.0.1:8000/` to add a course and start using the app.
+
+> [!NOTE]
+> This app now has an **experimental** React front-end, which will eventually replace the existing front-end. More details [here](https://github.com/IonMich/instructor_pilot/discussions/82). All new *Python* dependencies are already included in the `environment.yml` file installed above. However, the new front-end introduces additional *Javascript* dependencies via `npm`. If you would like to test the new User Interface, follow the additional instructions here:
+>
+> [NPM installation instructions]()
+>
+> If you are only interested in the stable User Interface (most users), ignore these additional installation instructions, but keep an eye on the relevant discussion and Wiki pages, as the old front-end will eventually be deprecated.
