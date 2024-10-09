@@ -27,9 +27,9 @@
    - `API_KEY` : To connect to Canvas, you will need to create a Canvas API token. You can do this by going to your Canvas Account Settings and clicking on the `New Access Token` button of the "Approved Integrations" section. Copy this token and paste it in the `.env` file as the value of the `API_KEY` key.
    - `DJANGO_SECRET_KEY` : This is a secret key used by Django to encrypt data. You can generate one by running the following command in your terminal:
 
-    ```shell
-    python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-    ```
+      ```shell
+      python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+      ```
 
    - `ENV_TYPE` : This should be set to `"dev"`. No need to change it.
 
