@@ -23,15 +23,15 @@
    ```
 
 5. Your cloned repository contains a file named `.env.example` which contains four environment key-value pairs. Rename the file to `.env` (*without* `.txt`), and edit the values of the following keys:
-  - `API_URL` : The URL of your Canvas instance of your institution. If you are a UF member, use `"https://ufl.instructure.com/"`.
-  - `API_KEY` : To connect to Canvas, you will need to create a Canvas API token. You can do this by going to your Canvas Account Settings and clicking on the `New Access Token` button of the "Approved Integrations" section. Copy this token and paste it in the `.env` file as the value of the `API_KEY` key.
-  - `DJANGO_SECRET_KEY` : This is a secret key used by Django to encrypt data. You can generate one by running the following command in your terminal:
+   - `API_URL` : The URL of your Canvas instance of your institution. If you are a UF member, use `"https://ufl.instructure.com/"`.
+   - `API_KEY` : To connect to Canvas, you will need to create a Canvas API token. You can do this by going to your Canvas Account Settings and clicking on the `New Access Token` button of the "Approved Integrations" section. Copy this token and paste it in the `.env` file as the value of the `API_KEY` key.
+   - `DJANGO_SECRET_KEY` : This is a secret key used by Django to encrypt data. You can generate one by running the following command in your terminal:
 
     ```shell
     python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
     ```
 
-  - `ENV_TYPE` : This should be set to `"dev"`. No need to change it.
+   - `ENV_TYPE` : This should be set to `"dev"`. No need to change it.
 
 6. Initialize the Django app by adding a username and password for the admin account:
 
