@@ -25,4 +25,4 @@ To update the app, navigate to your `instructor_pilot` directory do the followin
 4. __*Important*__: Restart the server, open the app in your browser and empty the cache. Different browsers and operating systems have different keyboard shortcuts for that. For example, in Chrome on Windows or Linux, you can press `Ctrl + Shift + R` to do this (`Cmd + Shift + R` on Mac), while other browsers may require you to press `Ctrl + F5`.
 
 > [!NOTE]
-> If you are using the new React UI at localhost:5173, then additionally navigate to the directory `frontend` and run `npm install`.
+> If you are using the new React UI at `http://localhost:5173/`, then additionally navigate to the directory `frontend` and run `npm install`.
