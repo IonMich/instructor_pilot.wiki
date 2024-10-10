@@ -20,8 +20,20 @@ The problem of detecting a row of N connected cells containing the N handwritten
 
 > **The row of cells is a closed contour that has 2 long, mostly horizontal lines and 2 short, mostly vertical lines. No larger contour with these properties exists in the region of interest.**
 
-Therefore, one needs to avoid adding rectangular contours with similar aspect ratio and size close to the ID input. By default, the region of interest (i.e. crop box) is defined to be the top 25%, left 50% of the page, but the user interface allows to choose any rectangular crop box - even separate regions for each page.
+Therefore, one needs to avoid adding rectangular contours with similar aspect ratio and size close to the ID input. By default, the region of interest (i.e. crop box) is defined to be the top 25%, left 50% of the page, but the user interface allows to choose any rectangular crop box - even separate regions for each page. We make heavy use of `OpenCV` at this stage.
 
 ## Extracting the digit images
 
-We can divide now the contour into N cells to extract the digit images. Before doing so however, it is helpful to remove the inner and outer borders of the table. One has to be careful however, especially when removing the vertical lines. For example, if the handwritten digit is the digit "9", there is a danger to accidentally confuse the mostly vertical right side of the digit with a cell border, and if removed the digit could start resembling the digit "0". Thus, we decide to be very conservative and remove only the outermost portions of the borders at this stage. We take additional actions regarding the borders during preprocessing and vision model training. 
+We can divide now the contour into N cells to extract the digit images. Before doing so however, it is helpful to remove the inner and outer borders of the table. One has to be careful however, especially when removing the vertical lines. For example, if the handwritten digit is the digit "9", there is a danger to accidentally confuse the mostly vertical right side of the digit with a cell border, and if removed the digit could start resembling the digit "0". Thus, we decide to be very conservative and remove only the outermost portions of the borders at this stage. We take additional actions regarding the borders during digit preprocessing and the vision model training.
+
+## Preprocessing the digits
+
+We have found that most tricky aspect of the pipeline is preparing the located digits before they are fed to digit recognition model. We have to make sure that their properties closely resemble those of the training set used for the recognition model. Since our training set is based on the [MNIST](https://yann.lecun.com/exdb/mnist/) dataset, our digit preprocessing attempts to bring them as close as possible to MNIST. The MNIST dataset consists of 28x28 grey-scale images, in which the digit is completely isolated, its location is such that the c.o.m. is at the center of the image and its size is 20x20 pixels. We convert the our images to grey-scale. In our case it is not feasible to completely isolate each digit, since it is not possible to perfectly remove the cell borders. To improve the situation, we examine all the contours found in each digit image and we keep only the contours whose c.o.m. is at least a couple of pixels away from the four edges of the image. Additionally, and *crucially*, as we will discuss below, we add features resembling "border fragments" to our MNIST training images which helps the neural net to learn to ignore these border features.
+
+We also apply a set of [morphological transformations](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html) to the digits in an attempt to fix pixel-level details of the digits that might have been cropped out or removed. Some of these transformation are also equivalent to trying multiple font weights.
+
+Finally we resize and center the digit contours. Resizing with anti-aliasing converts the 0/1 black & white images to greyscale, which matches the properties of MNIST. 
+
+   
+
+
