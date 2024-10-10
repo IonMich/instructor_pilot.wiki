@@ -18,7 +18,7 @@ Counter-intuitively, converting the PDFs to images and cropping them is the bott
 
 The problem of detecting a row of N connected cells containing the N handwritten digits lies in the general domain of [table detection](https://paperswithcode.com/task/table-detection). We choose to avoid requiring a template PDF, which would make the detection trivial, in order to maximize the generality of the pipeline and the ease of use for the end user. Our approach makes the following assumption:
 
-> **The row of cells is a closed contour that has 2 long, mostly horizontal lines and 2 short, mostly vertical lines. No larger contour with these properties exists in the region of interest.**
+> **The row of cells is a closed contour that has 2 long, mostly horizontal lines and 2 short, mostly vertical lines. No larger closed contour with these properties exists in the region of interest.**
 
 Therefore, one needs to avoid adding rectangular contours with similar aspect ratio and size close to the ID input. By default, the region of interest (i.e. crop box) is defined to be the top 25%, left 50% of the page, but the user interface allows to choose any rectangular crop box - even separate regions for each page. We make heavy use of `OpenCV` at this stage.
 
@@ -32,7 +32,17 @@ We have found that most tricky aspect of the pipeline is preparing the located d
 
 We also apply a set of [morphological transformations](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html) to the digits in an attempt to fix pixel-level details of the digits that might have been cropped out or removed. Some of these transformation are also equivalent to trying multiple font weights.
 
-Finally we resize and center the digit contours. Resizing with anti-aliasing converts the 0/1 black & white images to greyscale, which matches the properties of MNIST. 
+Finally we resize and center the digit contours. Resizing with anti-aliasing converts the 0/1 black & white images to greyscale, which matches the properties of MNIST.
+
+## The digit recognition model
+
+Now our 28x28 digits are ready to be fed into the convolutional neural network (CNN). The details of our convolutional follow closely [this guide](https://machinelearningmastery.com/how-to-develop-a-convolutional-neural-network-from-scratch-for-mnist-handwritten-digit-classification/), while our MNIST data augmentation is largely based on [this guide](https://machinelearningmastery.com/image-augmentation-deep-learning-keras/). While it is true that "the MNIST is a solved problem", we found that data augmentation to be a crucial step to get accuracy of 97%+ on our *real-world* dataset. We add linear segments with a small probability to the edges of the MNIST data and apply some [salt-and-pepper](http://vision.stanford.edu/cs598_spring07/papers/Lecun98.pdf).
+
+One can reproduce (up to a random seed) the weights of our model by following the [model_digits.ipynb](../../blob/main/model_digits.ipynb)
+
+In order to make this apps more lightweight and in order to load the trained model faster for inference, it is *crucial* to export the trained model to a format that is easier to serve. We export the model to ONNX format and we serve it server-side with `ONNXruntime`. This makes the model quite fast even on a CPU, to the point that the initial PDF IO is the currently the bottleneck of this pipeline.
+
+
 
    
 
