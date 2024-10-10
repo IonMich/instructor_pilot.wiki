@@ -7,5 +7,3 @@ Welcome to the instructor_pilot documentation!
 - [How to add or delete a course](https://github.com/IonMich/instructor_pilot/wiki/Adding-and-deleting-a-course)
 - [Grading workflow](https://github.com/IonMich/instructor_pilot/wiki/Grading-Workflow)
 - [How is the student ID recognized?](https://github.com/IonMich/instructor_pilot/wiki/How-does-the-ID-recognition-work%3F)
-- App status and current limitations
-- Other FAQ
