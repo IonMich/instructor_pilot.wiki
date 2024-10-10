@@ -15,4 +15,10 @@
    npm install
    ```
 
+- Start the Node server in development mode:
+
+   ```shell
+   npm run dev
+   ```
+
 - All set! Navigate to `http://localhost:5173/`, refresh the page, and start interacting with the new user interface. Report any issues you might encounter, or any suggestions you might have, [here](https://github.com/IonMich/instructor_pilot/issues).
