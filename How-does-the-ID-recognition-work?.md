@@ -42,8 +42,13 @@ One can reproduce (up to a random seed) the weights of our model by following th
 
 In order to make this apps more lightweight and in order to load the trained model faster for inference, it is *crucial* to export the trained model to a format that is easier to serve. We export the model to ONNX format and we serve it server-side with `ONNXruntime`. This makes the model quite fast even on a CPU, to the point that the initial PDF IO is the currently the bottleneck of this pipeline.
 
+## Matching Submissions with Student IDs
 
+Now that we have probabilities of the [categorical distribution](https://en.wikipedia.org/wiki/Categorical_distribution) for each of the `N` digit images, we can compare them to the Student IDs (remember, each of IDs is of length `N`). Here we make another assumption:
 
+> The IDs are i.i.d. draws from a discrete uniform distribution on the integer interval from `0` to `10^N - 1`.
+
+This means that each ID has an apriori probability of `10^{-N}` to appear and for large enough values of `N` and a small number of students the probability of near-miss collisions is very small. For example, at the University of Florida we use 8 digit uniform IDs. Even near-misses (cases where most digits of two student IDs match) can be safe-guarded by refusing to mark as identified submissions with multiple confident student detections. We have set the detection probability for an ID to be `10^{4-N}`, i.e. ten thousand times greater than random probability. As a side-note, this means that four-digit IDs or smaller would never be identified.
    
 
 
