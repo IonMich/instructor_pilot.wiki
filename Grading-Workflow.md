@@ -64,6 +64,10 @@ A few quality of life improvements have been implemented in this page:
 
   <img width="381" alt="reuse comment" src="https://github.com/IonMich/instructor_pilot/assets/19315384/f608b55c-c77b-440b-8310-3ff440c064b9">
 
+> [!NOTE]  
+> The comment section allows the grader to upload a file as a comment. **This functionality is rarely used.** It might come handy if you want to upload a solutions PDF file to a small number of submissions (e.g. makeups). However, if many students are given the same version, it is usually much more convenient to first group the submissions by "Version" and then use the "Versions" UI (that can be found in the assignment detail page) to add the solution associated with each version. Note also that the scanned submission PDFs will be uploaded (by default) automatically when you upload grades to Canvas - so you _do not_ need to manually add them as a file comment as you grade.
+
+
 # Sync from Canvas
 
 After you finish grading all submissions, navigate back to the assignment overview page. Now, the grading progress counter should be `100%`, and the counter of unidentified submissions should be zero (appears as &check;):
