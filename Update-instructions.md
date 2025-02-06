@@ -22,7 +22,7 @@ To update the app, navigate to your `instructor_pilot` directory do the followin
    python manage.py migrate
    ```
 
-4. __*Important*__: Restart the server, open the app in your browser and empty the cache. Different browsers and operating systems have different keyboard shortcuts for that. For example, in Chrome on Windows or Linux, you can press `Ctrl + Shift + R` to do this (`Cmd + Shift + R` on Mac), while other browsers may require you to press `Ctrl + F5`.
+4. __*Important*__: Restart the server (`python manage.py runserver`), open the app in your browser, and **hard reload** (i.e. reload while ignoring the cache) the page. Different browsers and operating systems have different keyboard shortcuts for that. For example, in Chrome (on Windows or Linux), you can press `Ctrl + Shift + R` to do this (`Cmd + Shift + R` on Mac), while other browsers may require you to press `Ctrl + F5`. **Note:** Hard reload is an action that affects only the current page, not to the app as a whole. Therefore, after a code update it is good practice to perform this action again as you navigate to new pages of the app, especially if a page appears to be broken.
 
 > [!NOTE]
 > If you are using the new React UI at `http://localhost:5173/`, then additionally navigate to the directory `frontend` and run `npm install`.
